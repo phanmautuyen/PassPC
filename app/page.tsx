@@ -236,7 +236,7 @@ export default function Home(){
  const mobileCount=Number(!!f.use)+f.apps.length+Number(!!f.monitor)
  return <>
   <header><div className="wrap head">
-   <div className="brand"><img src="/favicon.svg" width="40" height="40" alt=""/><span>Hoàng Long <b>Computer</b></span></div>
+   <div className="brand"><span><b>Computer</b></span></div>
    <div className="search"><Search size={19}/><input ref={search} aria-label="Tìm cấu hình" placeholder="Tìm mã PC, CPU, card đồ họa..." value={f.query} onChange={e=>change({query:e.target.value})} onKeyDown={e=>{if(e.key==='Escape')change({query:''})}}/>{f.query?<button aria-label="Xóa tìm kiếm" onClick={()=>change({query:''})}><X size={17}/></button>:<kbd>/</kbd>}</div>
    <div className="head-actions"><button className="primary compare-button" onClick={()=>setModal('compare')}><Columns3 size={19}/>So sánh <b>{selected.length}</b></button></div>
   </div></header>
