@@ -1,3 +1,17 @@
+# PassPC · Tư vấn PC Hoàng Long
+
+**[Mở website chọn cấu hình PC](https://chon-pc-hlc-chiendesk.gauzyspool33.chatgpt.site)**
+
+Chọn ngân sách, nhu cầu và màn hình hoặc dán tin nhắn khách để xem gợi ý. Trang hiển thị thời điểm kiểm tra giá và các đường dẫn sản phẩm. Hãy kiểm tra lại các giá được đánh dấu cũ trước khi tư vấn.
+
+## Bản GitHub Pages
+
+Thư mục `docs` chứa bản web tĩnh. Để kích hoạt trên GitHub, chọn **Settings → Pages → Deploy from a branch → main → /docs → Save** nếu gói tài khoản hỗ trợ. Xem địa chỉ chính thức ở mục Pages sau khi GitHub triển khai.
+
+Chạy `npm ci` với Node 22.13 trở lên, sau đó chạy `node scripts/build-pages.mjs` để tạo lại thư mục `docs`. Chạy `node --test tests/*.test.mjs` để kiểm tra. Giao diện Pages dùng dịch vụ giá của website gốc. Khi không lấy được giá mới, trang giữ mức giá đã xác minh gần nhất kèm cảnh báo. Tin khách được xử lý ngay trong trình duyệt.
+
+---
+
 # vinext-starter
 
 A clean full-stack starter running on [vinext](https://github.com/cloudflare/vinext), with optional Cloudflare D1 and Drizzle support.

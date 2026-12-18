@@ -2,7 +2,8 @@ import data from '../../catalog.json'
 import {categoryPrices,singlePrice} from '../../price-reader'
 export const dynamic='force-dynamic'
 const rows=[...data.machines,...data.displays]
-const headers={'Cache-Control':'no-store, max-age=0'}
+// Only public product information is served to the GitHub Pages frontend.
+const headers={'Cache-Control':'no-store, max-age=0','Access-Control-Allow-Origin':'https://phanmautuyen.github.io'}
 export async function GET(request:Request){
  const params=new URL(request.url).searchParams
  const id=params.get('id'),category=params.get('category')

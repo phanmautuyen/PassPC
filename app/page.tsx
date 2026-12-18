@@ -2,7 +2,7 @@
 import {useState,useEffect,useRef,useMemo,type ReactNode,type CSSProperties} from 'react'
 import {
  ArrowDownWideNarrow,BriefcaseBusiness,Check,ChevronDown,Clock3,Columns3,Copy,Cpu,ExternalLink,Film,
- Gamepad2,Gpu,HardDrive,Info,LayoutGrid,List,LockKeyhole,MemoryStick,Monitor,MonitorCheck,
+ Gamepad2,Gpu,HardDrive,Info,LayoutGrid,List,MemoryStick,Monitor,MonitorCheck,
  Paintbrush,Plus,RefreshCw,RotateCcw,Search,SearchX,SlidersHorizontal,
  Trash2,Wallet,X,AlertCircle,Computer,Box,Server,ChevronUp,Link2
 } from 'lucide-react'
@@ -238,7 +238,7 @@ export default function Home(){
   <header><div className="wrap head">
    <div className="brand"><img src="/favicon.svg" width="40" height="40" alt=""/><span>Hoàng Long <b>Computer</b></span></div>
    <div className="search"><Search size={19}/><input ref={search} aria-label="Tìm cấu hình" placeholder="Tìm mã PC, CPU, card đồ họa..." value={f.query} onChange={e=>change({query:e.target.value})} onKeyDown={e=>{if(e.key==='Escape')change({query:''})}}/>{f.query?<button aria-label="Xóa tìm kiếm" onClick={()=>change({query:''})}><X size={17}/></button>:<kbd>/</kbd>}</div>
-   <div className="head-actions"><span className="lock"><LockKeyhole size={16}/>Riêng tư</span><button className="primary compare-button" onClick={()=>setModal('compare')}><Columns3 size={19}/>So sánh <b>{selected.length}</b></button></div>
+   <div className="head-actions"><button className="primary compare-button" onClick={()=>setModal('compare')}><Columns3 size={19}/>So sánh <b>{selected.length}</b></button></div>
   </div></header>
   <main className="wrap">
    <div className="intro"><h1>Chọn cấu hình PC</h1>
