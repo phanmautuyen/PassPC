@@ -336,7 +336,8 @@ textarea{width:100%;height:240px;padding:12px;border-radius:10px;border:1px soli
 .ad-top{padding:10px 16px;gap:15px;min-height:61px}
 .ad-tab{color:var(--deep);font-weight:655;font-size:.97rem;justify-content:flex-start;gap:9px;min-height:38px}
 .ad-mark{border-radius:10px;background:var(--tint);height:35px;width:35px;justify-content:center}
-.ad-hint{color:var(--muted);font-size:.89rem;flex:1;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.ad-entry{flex:1;min-width:0}
+.ad-hint{color:var(--muted);font-size:.84rem;margin-top:5px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
 .ad-library{font-size:.91rem;border-left:1px solid var(--line);padding-left:18px}
 .ad-tab:hover{color:var(--green)}
 .ad-content,.ad-library-body{display:grid;grid-template-columns:minmax(0,1.24fr) minmax(0,1fr);border-top:1px solid var(--line)}
@@ -347,6 +348,9 @@ textarea{width:100%;height:240px;padding:12px;border-radius:10px;border:1px soli
 .ad-row h3{gap:8px;font-size:1rem}
 .ad-row h3 svg,.ad-privacy svg{color:var(--green)}
 .advisor textarea{height:auto;resize:vertical;display:block;line-height:1.5;font-size:.96rem;padding:10px 13px;margin:7px 0;border:1px solid var(--edge);min-height:84px}
+.ad-entry textarea{field-sizing:content;min-height:42px;max-height:7.5rem;margin:0;resize:none;padding:9px 13px;line-height:1.42;background:#f7f9fa;overflow-wrap:anywhere}
+.ad-entry textarea::placeholder{color:var(--muted)}
+.ad-entry textarea:focus{background:white}
 .advisor textarea:focus,.ad-money:focus-within,.ad-select:focus-within,.ad-find:focus-within{border-color:#31a481;box-shadow:0 0 0 3px #00856112;outline:0}
 .ad-privacy{gap:6px;font-size:.79rem}
 .ad-fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:17px}
@@ -401,6 +405,7 @@ textarea{width:100%;height:240px;padding:12px;border-radius:10px;border:1px soli
  .ad-top{padding:9px 12px;gap:6px 10px;flex-wrap:wrap;justify-content:space-between}
  .ad-tab{font-size:.87rem;gap:6px}
  .ad-library{padding-left:0;border:none}
+ .ad-entry{flex:0 0 100%;order:2}
  .ad-hint{display:none}
  .ad-mark{width:28px;height:28px;border-radius:8px}
  .ad-mark svg{width:17px}

@@ -118,16 +118,23 @@ export default function Advisor({isStale,address,setAddress,prices,apply,onNew,m
     <span className="ad-mark"><MessageSquareText size={20}/></span>
     {hasData?'Tin khách':'Dán tin khách'}{pane==='paste'?<ChevronUp size={16}/>:<ChevronDown size={16}/>}
    </button>
-   <div className="ad-hint">{hasData?(applied?'Tin đã dùng để lọc':'Đang soạn')+' · '+[a.budget?money(a.budget):'Chưa có ngân sách',...a.uses,...a.apps.map(pretty)].join(' · '):'Nhận diện ngân sách, nhu cầu và gợi ý câu hỏi tiếp theo'}</div>
+   <div className="ad-entry">
+    <textarea id="customer-message" ref={input} aria-label="Tin nhắn của khách"
+     rows={raw&&pane==='paste'?2:1} maxLength={4000} spellCheck={false} autoComplete="off"
+     placeholder="Dán tin nhắn của khách vào đây…" value={raw}
+     onFocus={()=>{if(hasData)open('paste')}}
+     onChange={e=>{changeText(e.target.value);open('paste')}}
+     onKeyDown={e=>{if(e.key==='Escape'&&!e.nativeEvent.isComposing){open('');e.currentTarget.blur()}}}/>
+    {hasData&&<div className="ad-hint">{(applied?'Tin đã dùng để lọc':'Đang soạn')+' · '+[a.budget?money(a.budget):'Chưa có ngân sách',...a.uses,...a.apps.map(pretty)].join(' · ')}</div>}
+   </div>
    {hasData&&<button className="new-customer reset" onClick={clear}><RotateCcw size={15}/>Khách mới</button>}
    <button className="ad-tab ad-library" onClick={showLibrary} aria-expanded={pane==='library'}><BookOpen size={18}/>Kho tin nhắn{pane==='library'?<ChevronUp size={15}/>:<ChevronDown size={15}/>}</button>
   </div>
   {pane==='paste'&&<div className="ad-content">
    <div className="ad-left">
-    <div className="ad-row"><label htmlFor="customer-message">Tin nhắn của khách</label>
-    {raw?<button className="reset" onClick={()=>{changeText('');input.current?.focus()}}><X size={15}/>Xóa tin</button>:<button className="reset" onClick={()=>changeText(example)}>Thử ví dụ</button>}</div>
-    <textarea id="customer-message" ref={input} rows={3} maxLength={4000} spellCheck={false} autoComplete="off" value={raw} onChange={e=>changeText(e.target.value)} placeholder={example}/>
+    <div className="ad-row">
     <small className="ad-privacy"><ShieldCheck size={15}/>Chỉ xử lý trong tab này. Không lưu tin khách hay tự gửi tin.</small>
+    {raw?<button className="reset" onClick={()=>{changeText('');input.current?.focus()}}><X size={15}/>Xóa tin</button>:<button className="reset" onClick={()=>changeText(example)}>Thử ví dụ</button>}</div>
     {hasData&&<>
      <div className="ad-fields">
       <label>Ngân sách tối đa
